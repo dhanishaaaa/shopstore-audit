@@ -1,0 +1,16 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+build/
+.vscode/
+.claude/
+.cursor/
+.agents/
+.devin/
+.DS_Store
+Thumbs.db

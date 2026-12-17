@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  category    String
+  price       Float
+  imageCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  reviews     Review[]
+  seoScore    SEOScore?
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  text        String
+  rating      Int
+  sentiment   String?
+  aspects     Json?
+  createdAt   DateTime @default(now())
+}
+
+model SEOScore {
+  id               String   @id @default(uuid())
+  productId        String   @unique
+  product          Product  @relation(fields: [productId], references: [id])
+  titleScore       Int
+  descriptionScore Int
+  keywordScore     Int
+  readabilityScore Int
+  totalScore       Int
+  recommendations  Json
+  createdAt        DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}
